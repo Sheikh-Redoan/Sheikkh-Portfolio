@@ -33,7 +33,7 @@ export default function Hero() {
     // Infinite background panning animation
     gsap.to(bgRef.current, {
       backgroundPositionX: `-${bgImageWidth}px`,
-      duration: 20,
+      duration: 100,
       ease: "none",
       repeat: -1,
     });
@@ -58,6 +58,19 @@ export default function Hero() {
       { x: 50, opacity: 0 },
       { x: 0, opacity: 1, duration: 0.8 },
       "-=0.6"
+    );
+
+    // Scroll indicator animations
+    gsap.fromTo(
+      ".scroll-wheel",
+      { y: 0, opacity: 1 },
+      { y: 12, opacity: 0, duration: 1.5, repeat: -1, ease: "power2.out", delay: 1 }
+    );
+
+    gsap.fromTo(
+      ".scroll-badge-wrapper",
+      { y: 0 },
+      { y: 8, duration: 1.5, repeat: -1, yoyo: true, ease: "sine.inOut" }
     );
 
   }, { scope: containerRef, dependencies: [isLoaderDone] });
@@ -134,6 +147,24 @@ export default function Hero() {
           
           <ComputerModel />
         </Canvas>
+      </div>
+
+      {/* Scroll Indicator */}
+      <div className="scroll-badge-wrapper absolute bottom-6 lg:bottom-0 left-1/2 transform -translate-x-1/2 z-30 flex justify-center items-center cursor-pointer">
+        <div className="w-[80px] h-[80px] bg-white border-[4px] border-black rounded-full flex flex-col items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-zinc-100 transition-colors">
+          
+          {/* Mouse Icon Outline */}
+          <div className="w-6 h-[34px] border-[3px] border-black rounded-full relative mt-1">
+            {/* Moving Wheel */}
+            <div className="scroll-wheel w-1.5 h-2.5 bg-black rounded-full absolute top-1.5 left-1/2 transform -translate-x-1/2"></div>
+          </div>
+          
+          {/* Scroll Text */}
+          <span className="text-[11px] font-black mt-1 tracking-wide" style={{ fontFamily: 'var(--font-comic-neue)' }}>
+            SCROLL
+          </span>
+          
+        </div>
       </div>
       </div>
 
