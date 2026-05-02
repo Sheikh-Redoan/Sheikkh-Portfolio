@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Comic_Neue } from "next/font/google";
 import Navbar from "@/components/layout/Navbar";
-import SplitLoader from "@/components/ui/SplitLoader";
+import ClientLayout from "@/components/layout/ClientLayout";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,11 +33,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${comicNeue.variable} h-full antialiased dark`}>
-      <body className="h-full bg-white text-black"> <SplitLoader />
-        <Navbar />
-        <main className="bg-white">
-          {children}
-        </main>
+      <body className="h-full bg-white text-black">
+        <ClientLayout>
+          <Navbar />
+          <main className="bg-white">
+            {children}
+          </main>
+        </ClientLayout>
       </body>
     </html>
   );

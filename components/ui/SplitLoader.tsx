@@ -5,7 +5,11 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import "./Loader.css";
 
-export default function SplitLoader() {
+interface SplitLoaderProps {
+  onComplete?: () => void;
+}
+
+export default function SplitLoader({ onComplete }: SplitLoaderProps) {
   const [isFinished, setIsFinished] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const leftPanelRef = useRef<HTMLDivElement>(null);
@@ -15,7 +19,10 @@ export default function SplitLoader() {
   useGSAP(() => {
     const timer = setTimeout(() => {
       const tl = gsap.timeline({
-        onComplete: () => setIsFinished(true),
+        onComplete: () => {
+          setIsFinished(true);
+          onComplete?.();
+        },
       });
 
       tl.to(bookRef.current, {
