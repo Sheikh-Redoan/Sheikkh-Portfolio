@@ -1,34 +1,17 @@
 "use client";
 
-import { useRef, useLayoutEffect, useState } from "react";
+import { useRef, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import dynamic from "next/dynamic";
-import CanvasErrorBoundary from "@/components/3d/CanvasErrorBoundary";
+import FlipBook from "@/components/ui/FlipBook";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const Canvas = dynamic(
-  () => import("@react-three/fiber").then((mod) => mod.Canvas),
-  { ssr: false }
-);
-
-const BookModel = dynamic(
-  () => import("@/components/3d/BookModel"),
-  { ssr: false }
-);
 
 export default function About() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const leftBgRef = useRef<HTMLDivElement>(null);
   const rightBgRef = useRef<HTMLDivElement>(null);
   const bookContainerRef = useRef<HTMLDivElement>(null);
-  const [showCanvas, setShowCanvas] = useState(false);
-
-  useLayoutEffect(() => {
-    const timer = setTimeout(() => setShowCanvas(true), 300);
-    return () => clearTimeout(timer);
-  }, []);
 
   useLayoutEffect(() => {
     if (!sectionRef.current) return;
@@ -71,7 +54,7 @@ export default function About() {
         )
         .to({}, { duration: 1.5 });
     }, sectionRef);
-   
+
     return () => ctx.revert();
   }, []);
 
@@ -97,22 +80,15 @@ export default function About() {
           background: "url('/Abouttop.png') no-repeat bottom left/cover",
           backgroundColor: "#1a1a1a",
         }}
-      />   
+      />
 
+      {/* Replaced Canvas with CSS FlipBook */}
       <div
         ref={bookContainerRef}
-        className="relative z-300 w-full max-w-[800px] h-[500px]"
+        className="relative z-30 w-full max-w-[800px] h-[500px]"
       >
-        {showCanvas && (
-          <CanvasErrorBoundary>
-            <Canvas>
-              <BookModel />
-            </Canvas>
-          </CanvasErrorBoundary>
-        )}
+        <FlipBook />
       </div>
     </section>
   );
 }
-
-
