@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import Hero from "@/components/sections/Hero";
-import TransitionLines from "@/components/sections/TransitionLines";
 import About from "@/components/sections/About";
 
 export default function Home() {
