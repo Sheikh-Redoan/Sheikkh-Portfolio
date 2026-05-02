@@ -6,13 +6,24 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP);
-import { Canvas } from "@react-three/fiber";
-import ComputerModel from "@/components/3d/ComputerModel";
+import dynamic from "next/dynamic";
+import CanvasErrorBoundary from "@/components/3d/CanvasErrorBoundary";
+
+const Canvas = dynamic(
+  () => import("@react-three/fiber").then((mod) => mod.Canvas),
+  { ssr: false }
+);
+
+const ComputerModel = dynamic(
+  () => import("@/components/3d/ComputerModel"),
+  { ssr: false }
+);
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const [isLoaderDone, setIsLoaderDone] = useState(false);
+  const [showCanvas, setShowCanvas] = useState(false);
   const bgImageWidth = 1920;
 
   useEffect(() => {
@@ -20,6 +31,7 @@ export default function Hero() {
       const loaderStatus = document.querySelector('[data-loader-done="true"]');
       if (loaderStatus) {
         setIsLoaderDone(true);
+        setTimeout(() => setShowCanvas(true), 300);
       } else {
         setTimeout(checkLoader, 100);
       }
@@ -139,14 +151,37 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="gsap-canvas opacity-0 w-full lg:w-[50%] h-[50vh] lg:h-[85vh] relative z-10 mt-12 lg:mt-0 cursor-grab active:cursor-grabbing">
-        <Canvas camera={{ position: [0, 1, 6], fov: 45 }}>
-          <ambientLight intensity={0.6} />
-          <directionalLight position={[5, 10, 5]} intensity={1.5} />
-          <directionalLight position={[-5, 5, -5]} intensity={0.5} />
-          
-          <ComputerModel />
-        </Canvas>
+      <div className="gsap-canvas opacity-0 w-full lg:w-[50%] h-[50vh] lg:h-[85vh] relative z-10 mt-12 lg:mt-0">
+        {showCanvas && (
+          <CanvasErrorBoundary
+            fallback={
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg border-4 border-black">
+                <div className="text-center p-8">
+                  <div className="text-6xl mb-4">💻</div>
+                  <p className="text-xl font-bold" style={{ fontFamily: 'var(--font-comic-neue)' }}>
+                    3D Model
+                  </p>
+                </div>
+              </div>
+            }
+          >
+            <Canvas 
+              className="cursor-grab active:cursor-grabbing"
+              camera={{ position: [0, 1, 8], fov: 50 }} 
+              gl={{ 
+                preserveDrawingBuffer: true,
+                antialias: true,
+                alpha: true,
+                powerPreference: "high-performance",
+              }}
+              onCreated={({ gl }) => {
+                gl.setClearColor(0xffffff, 0);
+              }}
+            >
+              <ComputerModel />
+            </Canvas>
+          </CanvasErrorBoundary>
+        )}
       </div>
 
       {/* Scroll Indicator */}

@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${comicNeue.variable} h-full antialiased dark`}>
-      <body className="h-full bg-white text-black">
+      <body className="h-full bg-white text-black" suppressHydrationWarning>
         <ClientLayout>
           <Navbar />
           <main className="bg-white">
